@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project AQUA: Lobby</title>
+  <link rel="stylesheet" href="planet.css">
+</head>
+<body data-view="lobby">
+  <header class="top">
+    <div>
+      <h1>Project AQUA</h1>
+      <p class="tag">One planet. One mission.</p>
+    </div>
+    <button type="button" class="btn" id="lobbyBtn" hidden>&larr; Lobby</button>
+    <p class="pts">AQUA points <strong id="pts">0</strong><span class="coinwrap">Coins <strong id="coins">0</strong></span></p>
+  </header>
+
+  <main id="lobby" class="lobby" aria-labelledby="lobbyT">
+    <h2 id="lobbyT">Choose your world</h2>
+    <div class="lobbygrid">
+      <article class="lcard">
+        <h3>My Earth</h3>
+        <p>Grow your own planet, challenge an opponent, and earn coins for using less AI.</p>
+        <p class="small" id="lobbyMine"></p>
+        <button type="button" class="btn primary" id="goMine">Enter My Earth</button>
+      </article>
+      <article class="lcard">
+        <h3>Our Earth <span class="tag">Community preview</span></h3>
+        <p>Contribute to a shared-world preview. Real cross-user contributions will activate when AQUA connects to its community server.</p>
+        <p class="small" id="lobbyOurs"></p>
+        <p class="small">No simulated people are presented as real users. This preview uses clearly labelled demo progress until the online service is configured.</p>
+        <button type="button" class="btn primary" id="goOurs">Enter Our Earth</button>
+      </article>
+    </div>
+  </main>
+
+  <main class="layout">
+    <section class="left" aria-label="Your planet">
+      <div class="planetwrap">
+        <canvas id="planet" width="480" height="480" role="img" aria-label="Your planet, shown as a rotating globe. Use the plot buttons below to design your area."></canvas>
+        <p class="small center" id="where">Move over the planet to see which country is below.</p>
+        <p class="small center">Drag to spin. Plots sit on real places. Pick one by clicking its number, or use the buttons below.</p>
+        <div class="plots only-mine" id="plotList" role="group" aria-label="Plots"></div>
+      </div>
+
+      <section class="card impact" aria-labelledby="impactTitle">
+        <h2 id="impactTitle">Your AI impact dashboard</h2>
+        <p class="small">Personal activity and estimated water footprint. Estimates are not direct measurements.</p>
+        <div class="impactgrid">
+          <div><strong id="impactTodayMessages">0</strong><span>Messages today</span></div>
+          <div><strong id="impactTodayWater">0 mL</strong><span>Estimated water today</span></div>
+          <div><strong id="impactWeekMessages">0</strong><span>Messages this week</span></div>
+          <div><strong id="impactWeekWater">0 mL</strong><span>Estimated water this week</span></div>
+        </div>
+        <p class="small" id="impactTrend">Your weekly activity will appear here.</p>
+      </section>
+
+      <section class="card streets" aria-labelledby="streetsTitle">
+        <h2 id="streetsTitle">AQUA Living Streets</h2>
+        <p class="small">Explore real street imagery, then grow your own virtual green upgrades with coins.</p>
+        <label for="streetCity">Choose a real city</label>
+        <select id="streetCity">
+          <option value="new-delhi">New Delhi, India</option>
+          <option value="tokyo">Tokyo, Japan</option>
+          <option value="london">London, United Kingdom</option>
+          <option value="new-york">New York, United States</option>
+          <option value="paris">Paris, France</option>
+          <option value="sao-paulo">São Paulo, Brazil</option>
+        </select>
+        <p class="streetname" id="streetName">New Delhi</p>
+        <p class="small" id="streetCoords"></p>
+        <div class="streetpreview" id="streetPreview" aria-live="polite">
+          <span class="streettree">🌳</span><span class="streetbuilding">🏙️</span><span class="streettree">🌳</span>
+          <span class="small">Your virtual street upgrades preview</span>
+        </div>
+        <p class="small" id="streetUpgradeStatus">No virtual trees planted here yet.</p>
+        <div class="streetactions">
+          <label class="street-toggle"><input type="checkbox" id="streetViewToggle"> Show Google Street View inside AQUA</label>
+          <button type="button" class="btn" id="openStreetView">Open selected location</button>
+          <button type="button" class="btn" id="plantStreetTree">Plant a virtual street tree · 10 coins</button>
+        </div>
+        <details class="street-key">
+          <summary>Connect Google Street View (one-time setup)</summary>
+          <p class="small">A Google Maps Platform API key with Maps Embed API enabled is required for the live, interactive viewer inside this extension. Restrict the key to the Maps Embed API and set an appropriate quota.</p>
+          <label for="streetApiKey">Google Maps API key</label>
+          <input id="streetApiKey" type="password" autocomplete="off" placeholder="Paste your API key">
+          <button type="button" class="btn" id="saveStreetApiKey">Save key on this browser account</button>
+          <p class="small" id="streetKeyStatus">No key configured. You can still open the selected location in Google Maps.</p>
+        </details>
+        <div class="street-view-panel" id="streetViewPanel" hidden>
+          <div class="street-view-toolbar">
+            <strong id="streetViewTitle">Google Street View</strong>
+            <button type="button" class="btn" id="closeStreetView">Close viewer</button>
+          </div>
+          <iframe id="streetViewFrame" title="Google Street View" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <p class="small">This is Google's own Street View imagery. Coverage and available panorama angles depend on Google Maps. AQUA's virtual upgrades are tracked separately and are not painted onto Google's original photographs.</p>
+        </div>
+        <p class="small">Tip: click any visible land location on the globe to open its corresponding Street View here. Ocean clicks are ignored.</p>
+      </section>
+
+      <div class="card">
+        <h2 id="stageName">Stage 1</h2>
+        <p id="stageText"></p>
+        <div class="bar" aria-hidden="true"><div id="stageFill"></div></div>
+        <p class="small" id="stageNext"></p>
+      </div>
+
+      <div class="card only-mine">
+        <h2>Design your area</h2>
+        <p class="small" id="hint">Select a plot on the planet, then choose what to place.</p>
+        <div class="tray" id="tray"></div>
+        <button type="button" class="btn" id="removeBtn" hidden></button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card only-mine" aria-labelledby="weekTitle">
+        <h2 id="weekTitle">Weekly goal</h2>
+        <p class="status" id="weekStatus"></p>
+        <div class="bar" aria-hidden="true"><div id="weekFill"></div></div>
+        <p class="small" id="weekDetail"></p>
+        <p class="small" id="weekLast"></p>
+        <p class="small">Cut your AI messages by 50% compared with the previous week, and finish the week that way, to earn 50 coins. The week before needs at least 10 counted messages. Weeks run Monday to Sunday and count if you opened your planet that week.</p>
+      </section>
+
+      <section class="card only-mine" id="duelCard" aria-labelledby="duelTitle">
+        <h2 id="duelTitle">Challenge</h2>
+        <p class="status" id="duelStatus"></p>
+        <p class="small" id="duelDetail"></p>
+        <div class="row">
+          <label for="rivalSel">Opponent</label>
+          <select id="rivalSel"></select>
+        </div>
+        <label class="check"><input type="checkbox" id="duelOn"> Challenge on</label>
+        <p class="small" id="lastResult"></p>
+        <p class="small">Finish a day with fewer AI messages than your opponent and win 20 coins. Days count when you open your planet. AI opponents are simulated, not real people. Duels against real users need online mode (V1.2); until enough players join, AI opponents stand in.</p>
+      </section>
+
+      <section class="card only-mine" aria-labelledby="healthTitle">
+        <h2 id="healthTitle">Planet health</h2>
+        <div class="meter"><span>Oxygen</span><div class="mbar"><div id="o2Bar"></div></div><b id="o2Val"></b></div>
+        <div class="meter"><span>Atmosphere</span><div class="mbar"><div id="atmBar"></div></div><b id="atmVal"></b></div>
+        <div class="meter"><span>Water reserves</span><div class="mbar"><div id="watBar"></div></div><b id="watVal"></b></div>
+        <details class="small">
+          <summary>How are these calculated?</summary>
+          <p>These are game scores, not real measurements of Earth. Oxygen grows with your forests and planet stage. Atmosphere clears when your recent AI use is low, your planet stage rises, and you win duels; when it drops, a brown haze gathers over the planet. Water reserves grow with lakes and waterfalls and with low recent AI use.</p>
+        </details>
+      </section>
+
+      <section class="card only-mine" aria-labelledby="chartTitle">
+        <h2 id="chartTitle">Your progress</h2>
+        <p id="trendText"></p>
+        <svg id="chartMsgs" viewBox="0 0 320 140" role="img" aria-label="Messages per day"></svg>
+        <p class="small">Messages per day, last 14 days. Gold ticks are your opponent. Green bars are wins, red are losses.</p>
+        <svg id="chartHealth" viewBox="0 0 320 140" role="img" aria-label="Planet health history"></svg>
+        <p class="legend small"><span class="k o2"></span>Oxygen <span class="k atm"></span>Atmosphere <span class="k wat"></span>Water</p>
+      </section>
+
+      <section class="card only-mine" aria-labelledby="learnTitle">
+        <h2 id="learnTitle">Today's fact</h2>
+        <p id="factText"></p>
+        <p class="small" id="factSrc"></p>
+        <button type="button" class="btn primary" id="learnBtn">I read it (+5 points)</button>
+      </section>
+
+      <section class="card only-mine" aria-labelledby="waterTitle">
+        <h2 id="waterTitle">Water monitor</h2>
+        <p class="big" id="waterRange">0 mL</p>
+        <p class="small" id="waterNote"></p>
+      </section>
+
+      <section class="card only-ours" aria-labelledby="sharedTitle">
+        <h2 id="sharedTitle">Our Earth <span class="tag">Community preview</span></h2>
+        <p id="sharedLine"></p>
+        <p class="small" id="sharedYou"></p>
+        <p class="small" id="sharedTrees"></p>
+        <button type="button" class="btn primary" id="communityTreeBtn">Contribute a community tree · 10 coins</button>
+        <ol id="board" class="board"></ol>
+        <p class="small" id="boardYou"></p>
+        <p class="note">Community mode is currently a local preview, not a live multiplayer world. Real shared contributions require an authenticated backend. AQUA does not invent real players or publish your message counts.</p>
+      </section>
+    </aside>
+  </main>
+
+  <p id="toast" role="status" aria-live="polite"></p>
+
+  <footer>
+    <p class="small">This is a virtual game. Points and planets do not plant real forests or save real water, and the water figures are published estimates, not measurements of your use. Only counts, points, and your planet layout are stored (in your browser, backed up through browser sync if it is on). Message text is never read or saved.</p>
+    <button type="button" class="btn" id="resetBtn">Reset my planet</button>
+  </footer>
+
+  <script src="estimate.js"></script>
+  <script src="aqua.js"></script>
+  <script src="earth_data.js"></script>
+  <script src="globe.js"></script>
+  <script src="planet.js"></script>
+</body>
+</html>

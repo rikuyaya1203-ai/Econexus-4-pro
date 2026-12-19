@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Water Meter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>AI Water Meter</h1>
+    <p class="sub">Estimated water behind your AI chatbot messages</p>
+  </header>
+
+  <p class="status" id="pageStatus" role="status"></p>
+  <section class="duel" aria-label="Challenge">
+    <p class="duelline" id="duelLine"></p>
+    <div class="duelrow">
+      <label class="chk"><input type="checkbox" id="duelOn"> Challenge on</label>
+      <select id="rivalSel" aria-label="Opponent"></select>
+    </div>
+    <p class="coins" id="coinsLine"></p>
+    <p class="coins" id="weekLine"></p>
+  </section>
+
+  <section class="brk" aria-label="Break mode">
+    <div class="duelrow">
+      <label class="chk"><input type="checkbox" id="brkOn"> Break mode: daily limit</label>
+      <input type="number" id="brkN" min="1" max="1000" step="1" value="20" aria-label="Messages per day" inputmode="numeric">
+    </div>
+    <p class="coins" id="brkEq"></p>
+    <p class="coins" id="brkLine"></p>
+    <p class="coins" id="brkNote"></p>
+  </section>
+
+  <button type="button" class="open" id="openPlanet">Open my planet</button>
+
+  <section aria-labelledby="todayLabel">
+    <h2 id="todayLabel">Today</h2>
+    <p class="big" id="todayRange">0 mL</p>
+    <p class="note" id="todayNote"></p>
+    <p class="note" id="siteNote"></p>
+    <div class="bottle" role="img" aria-label="Today's estimate compared with a 500 mL water bottle">
+      <div class="track"><div class="fill high" id="barHigh"></div><div class="fill low" id="barLow"></div></div>
+      <p class="cap" id="barCap"></p>
+    </div>
+  </section>
+
+  <dl class="totals">
+    <div><dt>This week <span id="weekCount"></span></dt><dd id="weekRange"></dd></div>
+    <div><dt>All time <span id="allCount"></span></dt><dd id="allRange"></dd></div>
+  </dl>
+
+  <section class="settings" aria-label="Settings">
+    <label><input type="checkbox" id="optIndirect"> Include water used at power plants</label>
+    <label><input type="checkbox" id="optBadge"> Show badge on ChatGPT</label>
+    <button type="button" id="reset">Reset counts on all devices</button>
+  </section>
+
+  <footer>
+    <p>These are estimates, not measurements. They apply published OpenAI figures for ChatGPT (July 2026, U.S. power grid): the low end is a typical query, the high end is the average query, which includes heavy tasks. Other chatbots use the same estimate as a stand-in, because their providers publish different or no per-query figures. Only message counts and settings are stored (break mode adds your daily limit and the time a break ends). If browser sync is on, they back up through your Chrome or Edge account and appear on your other devices.</p>
+  </footer>
+
+  <script src="estimate.js"></script>
+  <script src="aqua.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
